@@ -1,0 +1,39 @@
+-- View tables
+SELECT * FROM users;
+SELECT * FROM orders;
+
+-- WHERE
+SELECT * FROM orders WHERE revenue > 500;
+
+-- HAVING
+SELECT user_id, SUM(revenue) AS total_revenue
+FROM orders
+GROUP BY user_id
+HAVING SUM(revenue) > 800;
+
+-- JOIN
+SELECT users.name, orders.revenue
+FROM users
+INNER JOIN orders
+ON users.user_id = orders.user_id;
+
+-- SUBQUERY
+SELECT name
+FROM users
+WHERE user_id IN (
+    SELECT user_id FROM orders WHERE revenue > 600
+);
+
+-- AGGREGATE
+SELECT AVG(revenue) AS average_revenue FROM orders;
+
+-- VIEW
+CREATE VIEW user_total_revenue AS
+SELECT user_id, SUM(revenue) AS total_revenue
+FROM orders
+GROUP BY user_id;
+
+SELECT * FROM user_total_revenue;
+
+-- INDEX
+CREATE INDEX idx_orders_user_id ON orders(user_id);
